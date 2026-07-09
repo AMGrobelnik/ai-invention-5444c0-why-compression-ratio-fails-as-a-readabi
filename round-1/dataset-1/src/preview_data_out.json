@@ -1,0 +1,88 @@
+{
+  "datasets": [
+    {
+      "dataset": "agentlans_readability",
+      "examples": [
+        {
+          "input": "We investigated the distribution of resolved asymptotic giant branch (AGB)\nstars over a much larger area than covered by previous near-infrared studies in\nthe nearby dwarf elliptical galaxy NGC 205. U...",
+          "output": "8.619285714285715",
+          "metadata_source": "agentlans_readability",
+          "metadata_grade": 8.619285714285715,
+          "metadata_original_source": "arxiv",
+          "metadata_row_index": 0
+        },
+        {
+          "input": "Colestin, Oregon facts for kids\n|Elevation||3,720 ft (1,130 m)|\n|Time zone||UTC-8 (Pacific (PST))|\n|• Summer (DST)||UTC-7 (PDT)|\n|GNIS feature ID||1639299|\n|Coordinates and elevation from Geographic N...",
+          "output": "10.873333333333331",
+          "metadata_source": "agentlans_readability",
+          "metadata_grade": 10.873333333333331,
+          "metadata_original_source": "fineweb-edu",
+          "metadata_row_index": 1
+        },
+        {
+          "input": "Pension reform is a crucial societal problem in many countries, and\ntraditional pension schemes, such as Pay-As-You-Go and Defined-Benefit schemes,\nare being replaced by more sustainable ones. One cha...",
+          "output": "15.14",
+          "metadata_source": "agentlans_readability",
+          "metadata_grade": 15.14,
+          "metadata_original_source": "arxiv",
+          "metadata_row_index": 2
+        }
+      ]
+    },
+    {
+      "dataset": "commonlit_test",
+      "examples": [
+        {
+          "input": "The Internet Protocol (IP) is the principal communications protocol in the Internet protocol suite for relaying datagrams across network boundaries. Its routing function enables internetworking, and e...",
+          "output": "-2.273766532",
+          "metadata_source": "commonlit",
+          "metadata_readability_score": -2.273766532,
+          "metadata_author": "wikipedia",
+          "metadata_row_index": 0
+        },
+        {
+          "input": "Think about what your brain does when you remember. As an experiment, try to remember what you had for lunch yesterday. Maybe it will come to you immediately, but chances are that you will have to thi...",
+          "output": "-0.037306004",
+          "metadata_source": "commonlit",
+          "metadata_readability_score": -0.037306004,
+          "metadata_author": "William Jagust\n",
+          "metadata_row_index": 1
+        },
+        {
+          "input": "One day Lisa was alone in the house. Her sister had gone away to spend the day, and her father was out fishing. A heavy storm came up. It rocked the house, and blew the shutters to and fro; but Lisa n...",
+          "output": "1.177972616",
+          "metadata_source": "commonlit",
+          "metadata_readability_score": 1.177972616,
+          "metadata_author": "IDA FAY",
+          "metadata_row_index": 2
+        }
+      ]
+    },
+    {
+      "dataset": "onestop_english",
+      "examples": [
+        {
+          "input": "When you see the word Amazon, what’s the first thing you think of – the world’s biggest forest, the longest river or the largest internet shop – and which do you think is most important? \nThese are th...",
+          "output": "0",
+          "metadata_source": "onestop_english",
+          "metadata_reading_level": 0,
+          "metadata_row_index": 0
+        },
+        {
+          "input": "To tourists, Amsterdam still seems very liberal. Recently the city’s Mayor told them that the coffee shops that sell marijuana would stay open, although there is a new national law to stop drug touris...",
+          "output": "0",
+          "metadata_source": "onestop_english",
+          "metadata_reading_level": 0,
+          "metadata_row_index": 1
+        },
+        {
+          "input": "Anitta, a music star from Brazil, has millions of fans, but she is at the centre of a debate about skin colour. \nSome people are saying that Anitta had to give up her black skin to be a success in the...",
+          "output": "0",
+          "metadata_source": "onestop_english",
+          "metadata_reading_level": 0,
+          "metadata_row_index": 2
+        }
+      ]
+    }
+  ]
+}

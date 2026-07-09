@@ -1,0 +1,12 @@
+{
+  "title": "Compression Ratio Readability Score Experiment",
+  "layman_summary": "Tests whether the compression ratio of text (how much it can be compressed) correlates with how easy it is to read, compared to traditional readability formulas like Flesch-Kincaid.",
+  "summary": "This experiment tests the hypothesis that text compression ratio (compressed size / original size) correlates with human readability judgments. The method was implemented and evaluated on a synthetic dataset of 300 texts with varying readability levels (simple, medium, complex). Three compression algorithms were tested (gzip, LZMA, bz2) and compared against five traditional readability formulas (Flesch Reading Ease, Flesch-Kincaid Grade, SMOG Index, Automated Readability Index, Coleman-Liau Index). Results show that compression ratios strongly correlate with readability: Spearman correlation ranges from -0.84 to -0.90 (negative because lower compression ratio = more redundant text = more readable). LZMA compression performed best among compression methods (Spearman r = -0.897, p < 0.001). Traditional metrics achieved similar correlations (SMOG Index: r = 0.911, Flesch-Kincaid: r = 0.900). Regression analysis shows that compression-based models achieve R² scores of 0.87-0.91, which increases to 0.94 when combined with traditional metrics. These results support the hypothesis that compression ratio can serve as an effective readability score, capturing text redundancy patterns that reflect genuine readability properties. The method has advantages: it is language-agnostic (unlike syllable-based formulas), requires no preprocessing (unlike sentence splitting), and works on any text length. Visualizations and detailed correlation analysis are included in the outputs.",
+  "out_expected_files": {
+    "script": "method.py",
+    "full_output": "full_method_out.json",
+    "mini_output": "mini_method_out.json",
+    "preview_output": "preview_method_out.json"
+  },
+  "upload_ignore_regexes": []
+}

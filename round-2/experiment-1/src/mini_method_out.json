@@ -1,0 +1,470 @@
+{
+  "metadata": {
+    "regression": {
+      "commonlit_test": {
+        "model1_r2": 0.0046231693079831215,
+        "model2_r2": 0.3596298034618526,
+        "r2_improvement": 0.35500663415386946,
+        "vif": {
+          "feature_0": 305.15526538325105,
+          "feature_1": 111.50585733973617,
+          "feature_2": 401.6561034724329,
+          "feature_3": 113.54214233184487,
+          "feature_4": 234.48489935697214,
+          "feature_5": 53.78396446817955
+        },
+        "n_valid": 473
+      }
+    },
+    "bootstrap_samples": 1000,
+    "hypothesis_supported": false,
+    "effect_size": "none",
+    "summary": {
+      "datasets_processed": 4,
+      "total_examples": 14629
+    },
+    "correlations": {
+      "agentlans_readability": {
+        "compression_gzip": {
+          "pearson_r": -0.05851447857035407,
+          "pearson_p": 2.068385967584319e-11,
+          "spearman_r": -0.011354512722778938,
+          "spearman_p": 0.19385705339606682,
+          "ci_95": [
+            -0.07440060867228568,
+            -0.042275161945411116
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 13095
+        },
+        "compression_lzma": {
+          "pearson_r": -0.07936617700182276,
+          "pearson_p": 9.404551474443609e-20,
+          "spearman_r": -0.05251493222889211,
+          "spearman_p": 1.8207949689592024e-09,
+          "ci_95": [
+            -0.09430067326317232,
+            -0.064019712235472
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 13095
+        },
+        "compression_bz2": {
+          "pearson_r": -0.01937318922746634,
+          "pearson_p": 0.02662746085835556,
+          "spearman_r": 0.0516422807518375,
+          "spearman_p": 3.359680529202854e-09,
+          "ci_95": [
+            -0.03514687728698654,
+            -0.0027718919490187575
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 13095
+        },
+        "FRE": {
+          "pearson_r": 0.9823949601319389,
+          "pearson_p": 0.0,
+          "spearman_r": 0.9822195926880494,
+          "spearman_p": 0.0,
+          "ci_95": [
+            0.9818339732843615,
+            0.9830022572240246
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 13095
+        },
+        "FKGL": {
+          "pearson_r": 0.9914167486619709,
+          "pearson_p": 0.0,
+          "spearman_r": 0.9914443852173612,
+          "spearman_p": 0.0,
+          "ci_95": [
+            0.9911281515007632,
+            0.9916966618834269
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 13095
+        },
+        "SMOG": {
+          "pearson_r": 0.9824709370878483,
+          "pearson_p": 0.0,
+          "spearman_r": 0.9831527958580185,
+          "spearman_p": 0.0,
+          "ci_95": [
+            0.9818254700707527,
+            0.9830538240245493
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 13095
+        },
+        "ARI": {
+          "pearson_r": 0.9894051909651911,
+          "pearson_p": 0.0,
+          "spearman_r": 0.9916468794545344,
+          "spearman_p": 0.0,
+          "ci_95": [
+            0.9889254487990092,
+            0.9898606459709994
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 13095
+        },
+        "CLI": {
+          "pearson_r": 0.9863167380998423,
+          "pearson_p": 0.0,
+          "spearman_r": 0.9855109052933156,
+          "spearman_p": 0.0,
+          "ci_95": [
+            0.9854883420965087,
+            0.9871864015940129
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 13095
+        },
+        "subset_analysis": {
+          "arxiv": {
+            "n_examples": 4396,
+            "pearson_r": -0.37726372884850623,
+            "pearson_p": 1.0234854676183188e-148,
+            "ci_95": [
+              -0.4110851753937313,
+              -0.3393051441049596
+            ]
+          },
+          "fineweb_edu": {
+            "n_examples": 2963,
+            "pearson_r": -0.152820416570109,
+            "pearson_p": 6.052179855062965e-17,
+            "ci_95": [
+              -0.18589891454570387,
+              -0.11606471859105841
+            ]
+          }
+        }
+      },
+      "commonlit_test": {
+        "compression_gzip": {
+          "pearson_r": -0.06799389169611408,
+          "pearson_p": 0.13979202528921364,
+          "spearman_r": -0.04166308168211231,
+          "spearman_p": 0.36593852549157596,
+          "ci_95": [
+            -0.1631750248635255,
+            0.037248280837652435
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 473
+        },
+        "compression_lzma": {
+          "pearson_r": -0.008906709493025503,
+          "pearson_p": 0.8468027858386428,
+          "spearman_r": 0.006314999815589903,
+          "spearman_p": 0.8910464922033582,
+          "ci_95": [
+            -0.10781855325713594,
+            0.09343147403929593
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 473
+        },
+        "compression_bz2": {
+          "pearson_r": -0.02016999460387786,
+          "pearson_p": 0.6617109041101137,
+          "spearman_r": -0.009929908744413157,
+          "spearman_p": 0.8294592580769184,
+          "ci_95": [
+            -0.11113487654947747,
+            0.08050417850056503
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 473
+        },
+        "FRE": {
+          "pearson_r": -0.5596233977502415,
+          "pearson_p": 2.466432333700995e-40,
+          "spearman_r": -0.5630613730971149,
+          "spearman_p": 6.502137171043643e-41,
+          "ci_95": [
+            -0.6177731709305173,
+            -0.4946376227295292
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 473
+        },
+        "FKGL": {
+          "pearson_r": -0.539669723419279,
+          "pearson_p": 4.196950687187332e-37,
+          "spearman_r": -0.5458336043038077,
+          "spearman_p": 4.4458972829137927e-38,
+          "ci_95": [
+            -0.5966036682767561,
+            -0.47939642767557683
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 473
+        },
+        "SMOG": {
+          "pearson_r": -0.5856665361210305,
+          "pearson_p": 6.786223686024733e-45,
+          "spearman_r": -0.5766047498455024,
+          "spearman_p": 2.916767132506364e-43,
+          "ci_95": [
+            -0.6411776388020304,
+            -0.5259461962062737
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 473
+        },
+        "ARI": {
+          "pearson_r": -0.5100816756173304,
+          "pearson_p": 1.0807296997878227e-32,
+          "spearman_r": -0.5180419695877871,
+          "spearman_p": 7.751171230838046e-34,
+          "ci_95": [
+            -0.5706123912722855,
+            -0.4458536588429844
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 473
+        },
+        "CLI": {
+          "pearson_r": -0.4976179661680687,
+          "pearson_p": 5.834884660963551e-31,
+          "spearman_r": -0.5004238762290484,
+          "spearman_p": 2.4112268788828587e-31,
+          "ci_95": [
+            -0.5649780729476699,
+            -0.4269488049980681
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 473
+        }
+      },
+      "onestop_english": {
+        "compression_gzip": {
+          "pearson_r": -0.02790773780514729,
+          "pearson_p": 0.507205623738526,
+          "spearman_r": -0.034542798153218514,
+          "spearman_p": 0.4116720569789461,
+          "ci_95": [
+            -0.10425182013863425,
+            0.0547656470837137
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 567
+        },
+        "compression_lzma": {
+          "pearson_r": -0.2704440142196121,
+          "pearson_p": 5.833481377094015e-11,
+          "spearman_r": -0.27347206675456376,
+          "spearman_p": 3.492152615892616e-11,
+          "ci_95": [
+            -0.3430284431632675,
+            -0.19085095019337503
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 567
+        },
+        "compression_bz2": {
+          "pearson_r": -0.27122920384423654,
+          "pearson_p": 5.109890367844903e-11,
+          "spearman_r": -0.2717762694049215,
+          "spearman_p": 4.6583093534297585e-11,
+          "ci_95": [
+            -0.34253973438862545,
+            -0.19211480845825915
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 567
+        },
+        "FRE": {
+          "pearson_r": 0.4877389244307628,
+          "pearson_p": 3.2005486039528676e-35,
+          "spearman_r": 0.4868456033124677,
+          "spearman_p": 4.426751282897022e-35,
+          "ci_95": [
+            0.425504276596408,
+            0.5444159109547837
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 567
+        },
+        "FKGL": {
+          "pearson_r": 0.5661788885400822,
+          "pearson_p": 2.2600341006645604e-49,
+          "spearman_r": 0.5685606008921158,
+          "spearman_p": 7.299950972309872e-50,
+          "ci_95": [
+            0.5081343811230713,
+            0.6144133337441742
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 567
+        },
+        "SMOG": {
+          "pearson_r": 0.5024478358430225,
+          "pearson_p": 1.3339348233314648e-37,
+          "spearman_r": 0.5037526630427644,
+          "spearman_p": 8.097601986726013e-38,
+          "ci_95": [
+            0.4415145218597278,
+            0.5569150836934452
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 567
+        },
+        "ARI": {
+          "pearson_r": 0.5757188305924548,
+          "pearson_p": 2.3115749570507407e-51,
+          "spearman_r": 0.5829319885478388,
+          "spearman_p": 6.533732349370942e-53,
+          "ci_95": [
+            0.5211668923995061,
+            0.6225320553707565
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 567
+        },
+        "CLI": {
+          "pearson_r": 0.41683636957722264,
+          "pearson_p": 3.0605524355041095e-25,
+          "spearman_r": 0.4116498578007049,
+          "spearman_p": 1.3412961777602875e-24,
+          "ci_95": [
+            0.350576052367491,
+            0.4796843595796194
+          ],
+          "bootstrap_samples": 1000,
+          "n_valid": 567
+        }
+      }
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "agentlans_readability",
+      "examples": [
+        {
+          "input": "We investigated the distribution of resolved asymptotic giant branch (AGB)\nstars over a much larger area than covered by previous near-infrared studies in\nthe nearby dwarf elliptical galaxy NGC 205. Using data obtained with the WIRCam\nnear-infrared imager of the CFHT, we selected the AGB stars in the JHKs\ncolor-magnitude diagrams, and separated the C stars from M-giant stars in the\nJHKs color-color diagram. We identified 1,550 C stars in NGC 205 with a mean\nabsolute magnitude of M_Ks = -7.49 \\pm 0.54, and colors of (J - Ks) = 1.81 \\pm\n0.41 and (H - Ks) = 0.76 \\pm 0.24. The ratio of C stars to M-giant stars was\nestimated to be 0.15 \\pm 0.01 in NGC 205, and the local C/M ratios for the\nsouthern region are somewhat lower than those for the northern region. The (J -\nKs) color distributions of AGB stars contain the main peak of the M-giant stars\nand the red tail of the C stars. A comparison of the theoretical isochrone\nmodels with the observed color distribution indicates that most of the bright\nM-giant stars in NGC 205 were formed at log(t_yr) \\sim 9.0-9.7. The logarithmic\nslope of the M_Ks luminosity function for M-giant stars was estimated to be\n0.84 \\pm 0.01, which is comparable with dwarf elliptical galaxies NGC 147 and\nNGC 185. Furthermore, we found that the logarithmic slopes of the M_Ks\nluminosity function for C and M-giant stars are different to places, implying a\ndifferent star formation history within NGC 205. The bolometric luminosity\nfunction for M-giant stars extends to M_bol = -6.0 mag, and that for C stars\nspans -5.6 < M_bol < -3.0. The bolometric luminosity function of C stars is\nunlikely to be a Gaussian distribution and the mean bolometric magnitude of C\nstars is estimated to be M_bol = -4.24 \\pm 0.55, which is consistent with our\nresults for dwarf elliptical galaxies NGC 147 and NGC 185.",
+          "output": "8.619285714285715",
+          "predict_compression_gzip": "0.467",
+          "metadata_source": "agentlans_readability",
+          "metadata_grade": 8.619285714285715,
+          "metadata_original_source": "arxiv",
+          "metadata_row_index": 0
+        },
+        {
+          "input": "Colestin, Oregon facts for kids\n|Elevation||3,720 ft (1,130 m)|\n|Time zone||UTC-8 (Pacific (PST))|\n|• Summer (DST)||UTC-7 (PDT)|\n|GNIS feature ID||1639299|\n|Coordinates and elevation from Geographic Names Information System|\nColestin is an unincorporated community in Jackson County, Oregon, United States. It is 2.5 miles (4.0 km) west of Siskiyou Pass and 10 miles (16 km) south-southeast of Ashland along Colestin Road, which connects to Interstate 5 via Mount Ashland Road. Colestin is adjacent to part of the Klamath National Forest in the Siskiyou Mountains.\nThe community is named after Byron Cole, who with his brother settled a donation land claim straddling the Oregon–California border and established a stagecoach station called Cole's. After selling his interest in the station in 1859, Bryon Cole acquired land and a mineral spring further north. In 1883, anticipating completion of a railroad between the two states, he built a hotel at the site. In August that year, a post office was established there and named White Point. Ed J. Farlow was the first postmaster and Cole the second. In 1892, the post office name was changed to Colestin, and it operated under that name until closing in 1943.\nThe change in the post office name was preceded by construction of a Southern Pacific (SP) railway station at this location. In 1887, the SP had leased the Oregon and California Railroad line, which had extended as far south as Ashland by 1884. The SP then completed the line, connecting it to existing SP tracks in northern California. A railway timetable from that era lists Hornbrook as the next station south of Cole's on the SP's Mt. Shasta Route between Portland and San Francisco.\nColestin, Oregon Facts for Kids. Kiddle Encyclopedia.",
+          "output": "10.873333333333331",
+          "predict_compression_gzip": "0.5433",
+          "metadata_source": "agentlans_readability",
+          "metadata_grade": 10.873333333333331,
+          "metadata_original_source": "fineweb-edu",
+          "metadata_row_index": 1
+        },
+        {
+          "input": "Pension reform is a crucial societal problem in many countries, and\ntraditional pension schemes, such as Pay-As-You-Go and Defined-Benefit schemes,\nare being replaced by more sustainable ones. One challenge for a public pension\nsystem is the management of a systematic risk that affects all individuals in\none generation (e.g., that caused by a worse economic situation). Such a risk\ncannot be diversified within one generation, but may be reduced by sharing with\nother (younger and/or older) generations, i.e., by intergenerational risk\nsharing (IRS). In this work, we investigate IRS in a Collective\nDefined-Contribution (CDC) pension system. We consider a CDC pension model with\noverlapping multiple generations, in which a funding-ratio-liked declaration\nrate is used as a means of IRS. We perform an extensive simulation study to\ninvestigate the mechanism of IRS. One of our main findings is that the IRS\nworks particularly effectively for protecting pension participants in the worst\nscenarios of a tough financial market. Apart from these economic contributions,\nwe make a simulation-methodological contribution for pension studies by\nemploying Bayesian optimization, a modern machine learning approach to\nblack-box optimization, in systematically searching for optimal parameters in\nour pension model.",
+          "output": "15.14",
+          "predict_compression_gzip": "0.5378",
+          "metadata_source": "agentlans_readability",
+          "metadata_grade": 15.14,
+          "metadata_original_source": "arxiv",
+          "metadata_row_index": 2
+        }
+      ]
+    },
+    {
+      "dataset": "commonlit_test",
+      "examples": [
+        {
+          "input": "The Internet Protocol (IP) is the principal communications protocol in the Internet protocol suite for relaying datagrams across network boundaries. Its routing function enables internetworking, and essentially establishes the Internet.\nIP has the task of delivering packets from the source host to the destination host solely based on the IP addresses in the packet headers. For this purpose, IP defines packet structures that encapsulate the data to be delivered. It also defines addressing methods that are used to label the datagram with source and destination information.\nHistorically, IP was the connectionless datagram service in the original Transmission Control Program introduced by Vint Cerf and Bob Kahn in 1974; the other being the connection-oriented Transmission Control Protocol (TCP). The Internet protocol suite is therefore often referred to as TCP/IP.\nThe first major version of IP, Internet Protocol Version 4 (IPv4), is the dominant protocol of the Internet. Its successor is Internet Protocol Version 6 (IPv6).",
+          "output": "-2.273766532",
+          "predict_compression_gzip": "0.5193",
+          "metadata_source": "commonlit",
+          "metadata_readability_score": -2.273766532,
+          "metadata_author": "wikipedia",
+          "metadata_row_index": 0
+        },
+        {
+          "input": "Think about what your brain does when you remember. As an experiment, try to remember what you had for lunch yesterday. Maybe it will come to you immediately, but chances are that you will have to think back about where you were when you were eating lunch, whom you were with, what you were talking about or thinking about, and so on. Eventually, the memory of your lunch will reappear! What you have actually done is recalled a specific event – that is, a time, place, and series of sensory experiences – that together constitute a complex memory. We refer to this type of memory as episodic memory, because it represents a specific episode or event in your life. In general, episodic memory refers to memory for events, and you recall them by performing \"mental time travel\"; that is, thinking back to where you were and what you were doing to recall elements of the event that allow you to retrieve the entire event. In some cases, this might happen without much effort (say, if you saw a really memorable movie) and in other cases it might require more concentration or effort.",
+          "output": "-0.037306004",
+          "predict_compression_gzip": "0.5097",
+          "metadata_source": "commonlit",
+          "metadata_readability_score": -0.037306004,
+          "metadata_author": "William Jagust\n",
+          "metadata_row_index": 1
+        },
+        {
+          "input": "One day Lisa was alone in the house. Her sister had gone away to spend the day, and her father was out fishing. A heavy storm came up. It rocked the house, and blew the shutters to and fro; but Lisa never heeded it, for she was thinking of her father.\nAfter the storm had ceased, she went to the door and looked out. An old fisherman was passing with his son. She asked him about her father. He pointed out the place where he had seen him before the storm, and said, \"I fear that your father's boat has been driven upon the rocks, for it is no longer to be seen.\"\nWithout a moment's delay, Lisa tied on her hat, and hastened down to the shore. She got into a boat, and was pushing off, when an old sailor stopped her, and asked her where she was going.",
+          "output": "1.177972616",
+          "predict_compression_gzip": "0.5572",
+          "metadata_source": "commonlit",
+          "metadata_readability_score": 1.177972616,
+          "metadata_author": "IDA FAY",
+          "metadata_row_index": 2
+        }
+      ]
+    },
+    {
+      "dataset": "onestop_english",
+      "examples": [
+        {
+          "input": "When you see the word Amazon, what’s the first thing you think of – the world’s biggest forest, the longest river or the largest internet shop – and which do you think is most important? \nThese are the questions in a debate about the internet. Brazil and Peru have made objections to a bid made by the US online shop for the domain name, “.amazon”. \nAmazon has asked for its company name to be a top-level domain name (currently “.com”), but the South American governments say this would stop the use of this internet address for environmental protection, indigenous rights and other public interest uses. \nThere are many other disputed claims to names, including “.patagonia”. \nUntil now, the differences between commercial, governmental and other types of identity were easy to see in every internet address by the use of “.com”, “.gov” and 20 other categories. \nBut soon there are going to be more of these categories – or generic top-level domains (gTLDs) as they are technically known. \nThe Internet Corporation for Assigned Names and Numbers (ICANN) has had bids (each worth almost $200,000) for hundreds of new gTLDs to add to the 22 that we use already. \nAmazon has applied for many new domains, including “.shop”, “.song ”, “.book” and “.kindle ”. But the one that has caused most discussion is its application for “.amazon”. \nBrazil and Peru want the “.amazon” application to be stopped. They say that a private company should not have a name that is also the name of an important geographical area. \n“Allowing private companies to register geographical names as gTLDs to profit from the meaning of these names is not, in our view, in the public interest,” the Brazilian Ministry of Science and Technology said. \nBrazil said other members of the Amazon Cooperation Treaty support its views (Bolivia, Colombia, Ecuador, Guyana, Suriname and Venezuela). \nThere have also been other objections over new top-level domains that use geographical or cultural names. \nArgentina is unhappy that the US outdoor clothing retailer, Patagonia, wants a domain name that has been known far longer as a region of spectacular beauty. “Argentina rejects the '.patagonia' request for a new generic top-level domain. Patagonia is an important region for the country’s economy because it has oil, fishing, mining and agriculture resources. It is also a major tourist destination.” \nThey will discuss the disputed bids again at a meeting of ICANN’s Governmental Advisory Committee in Durban in July. The first new domain names will probably be in use before the end of 2013.",
+          "output": "0",
+          "predict_compression_gzip": "0.4852",
+          "metadata_source": "onestop_english",
+          "metadata_reading_level": 0,
+          "metadata_row_index": 0
+        },
+        {
+          "input": "To tourists, Amsterdam still seems very liberal. Recently the city’s Mayor told them that the coffee shops that sell marijuana would stay open, although there is a new national law to stop drug tourism. But the Dutch capital has a plan to send antisocial neighbours to “scum villages” made from shipping containers, and so maybe now people won’t think it is a liberal city any more.\nThe Mayor, Eberhard van der Laan, says his new plan to solve the problem of antisocial behaviour will cost £810,000. The plan is hopes to protect victims of abuse and homophobia. The camps, where antisocial families will live for three to six months, have been called “scum villages” because last year Geert Wilders, the far-right politician, said that offenders should go to “a village for scum”.\nBartho Boer, a spokesman for the Mayor, says that the plans are not illiberal. “We want to defend the liberal values of Amsterdam,” he says. “We want everyone to be who he and she is – whether they are gay and lesbian or try to stop violence and are then victims of harassment. We want to defend them.” According to Boer, the villages are not for “a problem neighbour who has the stereo too loud on Saturday night” but “people who are very violent and in a clear situation where a victim is harassed again and again”.\nPeople found guilty of violent harassment will be evicted from their homes and put in temporary homes, including shipping containers in industrial areas of the city. “We call it a living container,” says Boer. The containers have showers and kitchens and have been used as student accommodation. They are going to use the containers because they want to show that if people are antisocial they do not get better accommodation.\nOne Dutch newspaper wrote that in the 19th century antisocial people were moved to villages in Drenthe and Overijssel, which soon became slums. But Boer says that the government has learned from past mistakes and is not planning to put antisocial families together.\nThey are “scum houses” not scum villages, says Boer, “because we don’t want to put more than one of these families in the same area”. After a maximum of six months in these houses, in different parts of the city, the families will get permanent homes. The city government expects to move about ten families a year, which starts in 2013.\nPolice will watch the temporary accommodation, but antisocial families will also be able to see doctors and social workers. “We will take care of them so the whole situation is not going to repeat at the new house they are in,” says Boer.",
+          "output": "0",
+          "predict_compression_gzip": "0.4702",
+          "metadata_source": "onestop_english",
+          "metadata_reading_level": 0,
+          "metadata_row_index": 1
+        },
+        {
+          "input": "Anitta, a music star from Brazil, has millions of fans, but she is at the centre of a debate about skin colour. \nSome people are saying that Anitta had to give up her black skin to be a success in the mostly white middle-class market. \nThe debate was started by photographs that show that Anitta’s skin has got much lighter since she signed a music deal with Warner. \nIn the first photo, before she was famous, she looked darker. In the second photo – a marketing photo after she became famous – she seems lighter. The difference has started a discussion about whether you need to have light skin to be a success in Brazil. \nBorn Larissa de Macedo Machado, the diva-to-be was a church chorister in her childhood. In her teens, she made a name for herself in Rio de Janeiro’s baile funk scene as a dancer and singer. \nShe now has an album and a huge hit single, Show das Poderosas, which was number one in the charts and attracted 52 million YouTube views. \nMany people love her because she is a pop idol with a strong message and some good pop songs. Her marketing team want people to see her as a cultural bridge between the poor people living in the mostly black and mixed-race shanty towns on Rio’s hills and the richer and whiter parts below. \nBut now people are asking if she – or her marketing team – have gone too far and changed her too much. \nThis is a sensitive topic in this mixed-raced country. Brazil has the largest population of African descent outside Africa, but race and where your family come from are less important there than colour. There is a clear link between skin colour and inequality. \nIn Brazilian cities, white workers earn twice as much as workers of African descent. Up until 2011, black or mixed-race students also spent two years less at school on average. \nMost business and government executives are white, but black and mixed-race workers do most of the boring or dirty jobs. \nBrazil did a census in 2010. Among the 197 million population, 82 million said they were “pardu” (mixed race), 15 million black, two million Asian and 0.5% indigenous. \nMaycon de Mattos Batista, a financial analyst who used to work with Anitta, said there has been a huge change in Anitta’s image, but not of her colour. \n“I don’t believe she is whiter; it’s more the makeup, hairstylists and the way she dresses,” he said. “I don’t think that was because of pressure they put on her. She always liked to show off, sing and dance. That was a natural thing for her. I believe that it is because of this naturalness that she has become a success.”",
+          "output": "0",
+          "predict_compression_gzip": "0.5037",
+          "metadata_source": "onestop_english",
+          "metadata_reading_level": 0,
+          "metadata_row_index": 2
+        }
+      ]
+    },
+    {
+      "dataset": "wikilarge",
+      "examples": [
+        {
+          "input": "upper sorbian is a minority language spoken by sorbs in germany in the historical province of upper lusatia lrb hornja u ica in sorbian rrb which is today part of saxony.",
+          "output": "1",
+          "predict_compression_gzip": "0.7882",
+          "metadata_source": "wikilarge",
+          "metadata_simple_version": "there are around speakers of upper sorbian living in saxony. upper sorbian is a minority language in germany according to the european charter for regional or minority languages.",
+          "metadata_complexity": "complex",
+          "metadata_row_index": 0
+        },
+        {
+          "input": "relation to the nobel prize the sveriges riksbank prize in economic sciences in memory of alfred nobel is not a nobel prize.",
+          "output": "1",
+          "predict_compression_gzip": "0.8387",
+          "metadata_source": "wikilarge",
+          "metadata_simple_version": "the sveriges riksbank prize in economic sciences in memory of alfred nobel until the prize was officially called the bank of sweden prize in economics in memory of alfred nobel.",
+          "metadata_complexity": "complex",
+          "metadata_row_index": 1
+        },
+        {
+          "input": "a shoe is an item of footwear evolved at first to protect the human foot and later additionally as an item of decoration in itself.",
+          "output": "1",
+          "predict_compression_gzip": "0.8321",
+          "metadata_source": "wikilarge",
+          "metadata_simple_version": "a shoe is also an item of clothing.",
+          "metadata_complexity": "complex",
+          "metadata_row_index": 2
+        }
+      ]
+    }
+  ]
+}

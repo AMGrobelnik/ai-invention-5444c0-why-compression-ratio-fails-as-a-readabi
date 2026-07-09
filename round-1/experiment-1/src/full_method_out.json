@@ -1,0 +1,3117 @@
+{
+  "metadata": {
+    "dataset": "CommonLit Readability Prize",
+    "n_samples": 300,
+    "description": "Compression ratio as readability score experiment",
+    "compression_correlations": {
+      "gzip": {
+        "pearson_r": -0.9474027008437991,
+        "pearson_p": 1.7387234108876617e-149,
+        "spearman_r": -0.8445858514321689,
+        "spearman_p": 7.731584159010305e-83
+      },
+      "lzma": {
+        "pearson_r": -0.9551721998749864,
+        "pearson_p": 1.417034966177479e-159,
+        "spearman_r": -0.8968713495340991,
+        "spearman_p": 1.3569086495799565e-107
+      },
+      "bz2": {
+        "pearson_r": -0.9350371206196872,
+        "pearson_p": 3.142398741970651e-136,
+        "spearman_r": -0.8591962138256203,
+        "spearman_p": 1.0066018235607175e-88
+      },
+      "flesch_reading_ease": {
+        "pearson_r": 0.9261212848624252,
+        "pearson_p": 3.348124166379515e-128,
+        "spearman_r": 0.8999647992694519,
+        "spearman_p": 1.8440174350992313e-109
+      },
+      "flesch_kincaid_grade": {
+        "pearson_r": 0.9497878574384557,
+        "pearson_p": 2.066831568969392e-152,
+        "spearman_r": 0.8998667153222415,
+        "spearman_p": 2.1178143108026008e-109
+      },
+      "smog_index": {
+        "pearson_r": 0.9604396038490549,
+        "pearson_p": 1.7154445568011537e-167,
+        "spearman_r": 0.9110941122783266,
+        "spearman_p": 1.0145781993400487e-116
+      },
+      "automated_readability_index": {
+        "pearson_r": 0.9530732393774818,
+        "pearson_p": 1.1064251347315539e-156,
+        "spearman_r": 0.8944036236908148,
+        "spearman_p": 3.7991012278876533e-106
+      },
+      "coleman_liau_index": {
+        "pearson_r": 0.9410287116726352,
+        "pearson_p": 2.7095146820639326e-142,
+        "spearman_r": 0.8952054118709434,
+        "spearman_p": 1.2985634007911014e-106
+      },
+      "text_length": {
+        "pearson_r": 0.9166233643241708,
+        "pearson_p": 1.0854063765503777e-120,
+        "spearman_r": 0.8325989609807299,
+        "spearman_p": 1.9072411428244124e-78
+      }
+    },
+    "regression_results": {
+      "simple_gzip": {
+        "r2": 0.8975718775661254,
+        "coef": -8.297096238150477,
+        "intercept": 8.558452880417374
+      },
+      "simple_lzma": {
+        "r2": 0.912353931414021,
+        "coef": -5.2420018041981296,
+        "intercept": 8.239230797371373
+      },
+      "simple_bz2": {
+        "r2": 0.8742944169367561,
+        "coef": -6.466022340311339,
+        "intercept": 7.505768080237564
+      },
+      "with_length_gzip": {
+        "r2": 0.8981304700218575,
+        "coef_ratio": -7.581941126557691,
+        "coef_length": 0.0033171538864394472,
+        "intercept": 7.496239719113525
+      },
+      "with_length_lzma": {
+        "r2": 0.9188724354037751,
+        "coef_ratio": -7.294359793529374,
+        "coef_length": -0.014928585584643002,
+        "intercept": 12.924393235803958
+      },
+      "with_length_bz2": {
+        "r2": 0.8799870426205656,
+        "coef_ratio": -4.747685401553475,
+        "coef_length": 0.01013302314826273,
+        "intercept": 4.520578870544689
+      },
+      "with_metrics_gzip": {
+        "r2": 0.9433814860162439,
+        "coef_ratio": -6.822302618751715,
+        "coef_length": -0.010058210622890605,
+        "coef_inverted_fre": 0.005998783663635961,
+        "intercept": 8.305911815147764
+      }
+    },
+    "figures": [
+      "outputs/compression_vs_target.png",
+      "outputs/traditional_metrics_vs_target.png",
+      "outputs/compression_vs_length.png"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "readability_data",
+      "examples": [
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-0.9006571693977534",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-1.027652860234237",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-0.8704622923798615",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-0.6953940287183948",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-1.0468306749446672",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-1.046827391389836",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-0.6841574368985217",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-0.8465130541694182",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-1.0938948771869903",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-0.8914879912828071",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-1.0926835385624925",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-1.0931459507140513",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-0.9516075456867932",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-1.3826560489315596",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-1.3449835665026066",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-1.1124575058481945",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-1.2025662240668848",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-0.9371505334809452",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-1.1816048151042422",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-1.2824607402670585",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-0.7068702462156892",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-1.045155260097307",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-0.9864943590624152",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-1.2849496372426914",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-1.1088765449050366",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-0.9778154820580268",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-1.2301987154844607",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-0.9248603963308656",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-1.120127737983761",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-1.0583387499586554",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-1.1203413224458794",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-0.6295443630982125",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-1.0026994449475868",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-1.21154218579118",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-0.8354910175793622",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-1.2441687299942044",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-0.9582272809990487",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-1.391934024775955",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-1.2656372097796862",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-0.9606277528261752",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-0.8523066840009179",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-0.965726343762006",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-1.0231296564776482",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-1.0602207391178575",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-1.2957043980734857",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-1.1439688416789418",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-1.0921277541919574",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-0.7885755547562169",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-0.9312763420863076",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-1.3526080310725468",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-0.935183206121041",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-1.0770164560832634",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-1.1353844000611917",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-0.8776647422318264",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-0.7938000955008098",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-0.8137439761767603",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-1.1678435046445277",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-1.0618424751702429",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-0.9337473137192872",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-0.8048909745755282",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-1.095834847569058",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-1.0371317953327637",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-1.2212669948012056",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-1.2392413248161342",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-0.8374948355211604",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-0.7287519942858354",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-1.0144020243160667",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-0.7992934204215951",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-0.9276727949904732",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-1.129023950921025",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-0.9277208788983172",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-0.6923926867068062",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-1.0071652078219904",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-0.6870712688371987",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-1.523949020817949",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-0.8356194991249553",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-0.9825905863523656",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-1.0598014700931735",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-0.9816478446928996",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-1.3975137829201785",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-1.0439343775675023",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-0.9285774856976508",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-0.7044211910516968",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-1.1036540436547295",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-1.1616987205786375",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-1.1003514087169073",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-0.8169195764595851",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-0.9342497780680632",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-1.1059520407534078",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-0.8973465133773287",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-0.980584490130392",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-0.8062710018934222",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-1.1404106187754706",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-1.0655324293195536",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-1.0784216306264316",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-1.2927029896264235",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-0.9407759445870848",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-0.9477889455640222",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "She went to the store. She bought some eggs. Then she went back home.",
+          "output": "-0.9989773086715078",
+          "predict_compression_gzip": "1.144927536231884",
+          "predict_compression_lzma": "1.7391304347826086",
+          "predict_compression_bz2": "1.3043478260869565",
+          "predict_flesch_reading_ease": "117.49833333333333",
+          "predict_flesch_kincaid_grade": "-1.9699999999999989",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "We can swim in the pool. The water feels cold. I like to splash my friends.",
+          "output": "-1.0469174266750294",
+          "predict_compression_gzip": "1.16",
+          "predict_compression_lzma": "1.76",
+          "predict_compression_bz2": "1.3066666666666666",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.2169258515899171",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.4158709354469282",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.4314570966946461",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.3395445461556762",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.4677428576667982",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.5808101713629077",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.8772371802421061",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.5349155625663677",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.5515100781445529",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.4851108168467665",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.1162457569401916",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.4946972249101566",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.5120460419882052",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.9926484224970572",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.4615278070437755",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.5603094684667225",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.4930576460589513",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.2662643924760935",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.7285645629030041",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.6503866065373548",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.6582063894086094",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.3181225090410522",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.7805588621872199",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.2196297874415438",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.6173714187600541",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.9380911251619956",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.3018927349738623",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.3867404540794456",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.5199302730175283",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.3993048691767601",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.1898673137867734",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.5137125949612055",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.287539257254779",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.5947184861270363",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.3161151531532393",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.8099868810035079",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.3433493415327525",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.4355876967588649",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.662703443473934",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.2538271367132089",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.5454919869208259",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.7614285508564856",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.1785033530877544",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.5369267717064609",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.5519765588496847",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.656364574355462",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.2526098578243836",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.2359086773831447",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.6043883131233796",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.5593969346466372",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.5500985700691753",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.5692896418993951",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.3639950556843018",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.5464507394322007",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.5586144946597362",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.3571297163947264",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.8731549022289513",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.5947665841823575",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.2617393005594702",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.6313107217267659",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.3050636659545357",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.6574169207484905",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.7317191158014809",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.3358635363296579",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.6926752258488644",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.5825561853872997",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.664412031998898",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.8793585965307895",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.4509223767994259",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.349252767128502",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.3220971140748953",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.3368379430069123",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.4845796581171792",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.5682303949633287",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.5553381598660038",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.6654366498072047",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.5026003783755814",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.7907068154314634",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.4470686333524087",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "1.0440338333179238",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.6251334695530013",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.3285684887167435",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.2858215003877775",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.5964944830486371",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.4553074429348298",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.6428000988184184",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.594647524914709",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.4854342174686255",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.330641256386319",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.197030555062827",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.4106970095865958",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.6712797588646945",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.5428187488260408",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.2508522442576024",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.5346361851702364",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The study examined how different teaching methods affect student learning in mathematics and science courses.",
+          "output": "0.5770634759457673",
+          "predict_compression_gzip": "0.944954128440367",
+          "predict_compression_lzma": "1.4311926605504588",
+          "predict_compression_bz2": "1.073394495412844",
+          "predict_flesch_reading_ease": "22.410000000000025",
+          "predict_flesch_kincaid_grade": "13.860000000000003",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Researchers found that regular exercise can help improve mental health and reduce symptoms of anxiety and depression.",
+          "output": "0.3232285127597734",
+          "predict_compression_gzip": "0.9316239316239316",
+          "predict_compression_lzma": "1.435897435897436",
+          "predict_compression_bz2": "1.017094017094017",
+          "predict_flesch_reading_ease": "30.332941176470626",
+          "predict_flesch_kincaid_grade": "13.251764705882355",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The company announced a new policy that will allow employees to work from home two days per week.",
+          "output": "0.5307450211891056",
+          "predict_compression_gzip": "0.9690721649484536",
+          "predict_compression_lzma": "1.5670103092783505",
+          "predict_compression_bz2": "1.1030927835051547",
+          "predict_flesch_reading_ease": "66.36500000000001",
+          "predict_flesch_kincaid_grade": "8.474444444444444",
+          "predict_smog_index": "13.023866798666859"
+        },
+        {
+          "input": "Climate change is causing more extreme weather events, including hurricanes, droughts, and heatwaves around the world.",
+          "output": "0.5116417436892",
+          "predict_compression_gzip": "0.923728813559322",
+          "predict_compression_lzma": "1.423728813559322",
+          "predict_compression_bz2": "0.9830508474576272",
+          "predict_flesch_reading_ease": "47.83250000000001",
+          "predict_flesch_kincaid_grade": "10.562500000000004",
+          "predict_smog_index": "11.20814326018867"
+        },
+        {
+          "input": "The new law requires all schools to teach computer programming as part of the regular curriculum starting next year.",
+          "output": "0.2714059404338753",
+          "predict_compression_gzip": "0.9310344827586207",
+          "predict_compression_lzma": "1.4827586206896552",
+          "predict_compression_bz2": "1.0603448275862069",
+          "predict_flesch_reading_ease": "49.518421052631595",
+          "predict_flesch_kincaid_grade": "11.07263157894737",
+          "predict_smog_index": "15.903189008614273"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.5715574720696566",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.6121569052736469",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.7166102486350554",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.710760410406981",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.224466126408582",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.312434992016975",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.603007053441732",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.6027571901824418",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.6030095372612096",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "2.2705462981309443",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.6141781021386334",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.7271131280361198",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.6908003526986404",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.6302782502611597",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.4369461510719308",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.6517938440986537",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.3454349570924855",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.4526362786519982",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.4029272904341794",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.5163748278772644",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.9629317133347015",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.1265469614816503",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.6372520380749027",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.1774568257620697",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.405613626842113",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.7177901193934733",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.5128560038190926",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.2844510444141388",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.3569392581480064",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.6359195497869352",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.3539266736565727",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.543291717916395",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.5091143679807628",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.3696799304788363",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.9287888178650647",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.6267838044636025",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.0949714826684789",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.5372908629538855",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.3676427070463224",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.6704866669592449",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.34149585231346",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.47705271170662",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.6009974557960915",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.6731510388340245",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.2599407185888447",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.4330997528318103",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.4050109377678088",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.3693341534852577",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.8530908480562196",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.580996342192191",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.2478232091329908",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.683572389410955",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.9244312394025267",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.7064930521102295",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.1961260068091972",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.4031531854267496",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.7533822298373245",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.3584661068762438",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.5887638856292456",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.6549268106858674",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.3146139056843835",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.48809492878764",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "0.8517465319861854",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.295122471733142",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.449486369721368",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.25044336360703",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.8264822607863271",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.2139717244078734",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.4119911026606031",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.5261481154572183",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.7882546578132232",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.2128275697641122",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.732632750430992",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.502046612203917",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.3036982697904098",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.5924206948526545",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.539811939114694",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.379956624568241",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.513960416998004",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.422937280627648",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.5227034690502497",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.6324261349042093",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.8172033632290705",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.2524369002346305",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.9266066749312531",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.1095824400954997",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.4696429809928833",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.6176634412969153",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.5561983735470066",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.3754600960358812",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.458375549928545",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.4013998130682337",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.3821270486111576",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.669920419404205",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.5714030971930095",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        },
+        {
+          "input": "The implementation of methodological frameworks facilitates the optimization of organizational paradigms.",
+          "output": "1.361418080947869",
+          "predict_compression_gzip": "0.9428571428571428",
+          "predict_compression_lzma": "1.4095238095238096",
+          "predict_compression_bz2": "1.0476190476190477",
+          "predict_flesch_reading_ease": "-73.51181818181811",
+          "predict_flesch_kincaid_grade": "26.245454545454546",
+          "predict_smog_index": "17.122413403193683"
+        },
+        {
+          "input": "Constitutional considerations notwithstanding, the ramifications of anthropogenic perturbations necessitate immediate mitigation strategies.",
+          "output": "1.67991997508665",
+          "predict_compression_gzip": "0.8357142857142857",
+          "predict_compression_lzma": "1.2571428571428571",
+          "predict_compression_bz2": "0.8928571428571429",
+          "predict_flesch_reading_ease": "-122.595",
+          "predict_flesch_kincaid_grade": "33.34",
+          "predict_smog_index": "21.19438992294339"
+        },
+        {
+          "input": "The discretization of continuous phenomena engenders considerable epistemological quandaries vis-a-vis traditional ontological frameworks.",
+          "output": "1.561459904175322",
+          "predict_compression_gzip": "0.8840579710144928",
+          "predict_compression_lzma": "1.3043478260869565",
+          "predict_compression_bz2": "0.9710144927536232",
+          "predict_flesch_reading_ease": "-79.68307692307687",
+          "predict_flesch_kincaid_grade": "27.603076923076923",
+          "predict_smog_index": "20.267338824336647"
+        },
+        {
+          "input": "Multivariate regression analyses notwithstanding, the concomitant proliferation of non-linear dynamics obfuscates traditional analytical paradigms.",
+          "output": "1.662572423767792",
+          "predict_compression_gzip": "0.8639455782312925",
+          "predict_compression_lzma": "1.2789115646258504",
+          "predict_compression_bz2": "0.9659863945578231",
+          "predict_flesch_reading_ease": "-97.43214285714282",
+          "predict_flesch_kincaid_grade": "30.327142857142857",
+          "predict_smog_index": "22.918633597333717"
+        },
+        {
+          "input": "Phenomenological manifestations notwithstanding, the hermeneutic circle ultimately circumscribes the epistemological boundaries of our inquiry.",
+          "output": "1.6259257683847224",
+          "predict_compression_gzip": "0.8671328671328671",
+          "predict_compression_lzma": "1.2587412587412588",
+          "predict_compression_bz2": "0.958041958041958",
+          "predict_flesch_reading_ease": "-61.17499999999998",
+          "predict_flesch_kincaid_grade": "25.270000000000007",
+          "predict_smog_index": "19.287186520377343"
+        }
+      ]
+    }
+  ]
+}

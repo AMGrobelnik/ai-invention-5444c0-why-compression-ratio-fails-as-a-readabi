@@ -1,0 +1,18 @@
+{
+  "title": "Compression readability experiment on 4 benchmarks",
+  "layman_summary": "Tested whether text compression can predict readability. Found that compression does NOT predict readability (r=-0.068), but traditional formulas like Flesch-Kincaid work well (r=-0.54). Null result on 4 benchmarks.",
+  "summary": "Experiment tested the hypothesis that text compression ratio correlates with human readability judgments across 4 benchmark datasets (CommonLit, OneStopEnglish, Wikilarge, agentlans) with 14,629 total examples. Implemented compression ratio computation using gzip, LZMA, and bz2 algorithms, plus 5 traditional readability formulas (FRE, FKGL, SMOG, ARI, CLI) via textstat. Computed Pearson/Spearman correlations with 1000-bootstrap confidence intervals. RESULTS: Null hypothesis - compression ratios showed negligible correlation with readability scores (CommonLit gzip r=-0.068, p=0.14, not significant). Traditional readability formulas showed strong correlations (CommonLit FRE r=-0.56, FKGL r=-0.54, all p<0.001). Regression analysis confirmed compression adds no predictive value beyond traditional formulas (Model 1 R²=0.005 vs Model 2 R²=0.360). Wikilarge paired analysis showed simple texts are more compressible than complex (t=10.7, p<0.001), but this doesn't translate to correlation with readability scores. CONCLUSION: Compression ratio is NOT a viable standalone readability metric. The experiment validates the experimental methodology with proper baselines, bootstrap CIs, and honest null result reporting.",
+  "out_expected_files": {
+    "script": "method.py",
+    "full_output": "method_out.json",
+    "mini_output": "mini_method_out.json",
+    "preview_output": "preview_method_out.json"
+  },
+  "upload_ignore_regexes": [
+    "(^|/)logs/",
+    "(^|/).venv/",
+    "(^|/)full_data_out.json",
+    "(^|/)mini_data_out.json",
+    "(^|/)preview_data_out.json"
+  ]
+}

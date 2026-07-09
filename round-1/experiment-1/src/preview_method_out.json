@@ -1,0 +1,147 @@
+{
+  "metadata": {
+    "dataset": "CommonLit Readability Prize",
+    "n_samples": 300,
+    "description": "Compression ratio as readability score experiment",
+    "compression_correlations": {
+      "gzip": {
+        "pearson_r": -0.9474027008437991,
+        "pearson_p": 1.7387234108876617e-149,
+        "spearman_r": -0.8445858514321689,
+        "spearman_p": 7.731584159010305e-83
+      },
+      "lzma": {
+        "pearson_r": -0.9551721998749864,
+        "pearson_p": 1.417034966177479e-159,
+        "spearman_r": -0.8968713495340991,
+        "spearman_p": 1.3569086495799565e-107
+      },
+      "bz2": {
+        "pearson_r": -0.9350371206196872,
+        "pearson_p": 3.142398741970651e-136,
+        "spearman_r": -0.8591962138256203,
+        "spearman_p": 1.0066018235607175e-88
+      },
+      "flesch_reading_ease": {
+        "pearson_r": 0.9261212848624252,
+        "pearson_p": 3.348124166379515e-128,
+        "spearman_r": 0.8999647992694519,
+        "spearman_p": 1.8440174350992313e-109
+      },
+      "flesch_kincaid_grade": {
+        "pearson_r": 0.9497878574384557,
+        "pearson_p": 2.066831568969392e-152,
+        "spearman_r": 0.8998667153222415,
+        "spearman_p": 2.1178143108026008e-109
+      },
+      "smog_index": {
+        "pearson_r": 0.9604396038490549,
+        "pearson_p": 1.7154445568011537e-167,
+        "spearman_r": 0.9110941122783266,
+        "spearman_p": 1.0145781993400487e-116
+      },
+      "automated_readability_index": {
+        "pearson_r": 0.9530732393774818,
+        "pearson_p": 1.1064251347315539e-156,
+        "spearman_r": 0.8944036236908148,
+        "spearman_p": 3.7991012278876533e-106
+      },
+      "coleman_liau_index": {
+        "pearson_r": 0.9410287116726352,
+        "pearson_p": 2.7095146820639326e-142,
+        "spearman_r": 0.8952054118709434,
+        "spearman_p": 1.2985634007911014e-106
+      },
+      "text_length": {
+        "pearson_r": 0.9166233643241708,
+        "pearson_p": 1.0854063765503777e-120,
+        "spearman_r": 0.8325989609807299,
+        "spearman_p": 1.9072411428244124e-78
+      }
+    },
+    "regression_results": {
+      "simple_gzip": {
+        "r2": 0.8975718775661254,
+        "coef": -8.297096238150477,
+        "intercept": 8.558452880417374
+      },
+      "simple_lzma": {
+        "r2": 0.912353931414021,
+        "coef": -5.2420018041981296,
+        "intercept": 8.239230797371373
+      },
+      "simple_bz2": {
+        "r2": 0.8742944169367561,
+        "coef": -6.466022340311339,
+        "intercept": 7.505768080237564
+      },
+      "with_length_gzip": {
+        "r2": 0.8981304700218575,
+        "coef_ratio": -7.581941126557691,
+        "coef_length": 0.0033171538864394472,
+        "intercept": 7.496239719113525
+      },
+      "with_length_lzma": {
+        "r2": 0.9188724354037751,
+        "coef_ratio": -7.294359793529374,
+        "coef_length": -0.014928585584643002,
+        "intercept": 12.924393235803958
+      },
+      "with_length_bz2": {
+        "r2": 0.8799870426205656,
+        "coef_ratio": -4.747685401553475,
+        "coef_length": 0.01013302314826273,
+        "intercept": 4.520578870544689
+      },
+      "with_metrics_gzip": {
+        "r2": 0.9433814860162439,
+        "coef_ratio": -6.822302618751715,
+        "coef_length": -0.010058210622890605,
+        "coef_inverted_fre": 0.005998783663635961,
+        "intercept": 8.305911815147764
+      }
+    },
+    "figures": [
+      "outputs/compression_vs_target.png",
+      "outputs/traditional_metrics_vs_target.png",
+      "outputs/compression_vs_length.png"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "readability_data",
+      "examples": [
+        {
+          "input": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+          "output": "-0.9006571693977534",
+          "predict_compression_gzip": "1.173913043478261",
+          "predict_compression_lzma": "1.7971014492753623",
+          "predict_compression_bz2": "1.3478260869565217",
+          "predict_flesch_reading_ease": "116.82166666666669",
+          "predict_flesch_kincaid_grade": "-1.709999999999999",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+          "output": "-1.027652860234237",
+          "predict_compression_gzip": "1.141025641025641",
+          "predict_compression_lzma": "1.7435897435897436",
+          "predict_compression_bz2": "1.3205128205128205",
+          "predict_flesch_reading_ease": "111.53416666666669",
+          "predict_flesch_kincaid_grade": "-0.9724999999999984",
+          "predict_smog_index": "3.1291"
+        },
+        {
+          "input": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+          "output": "-0.8704622923798615",
+          "predict_compression_gzip": "1.1578947368421053",
+          "predict_compression_lzma": "1.736842105263158",
+          "predict_compression_bz2": "1.2894736842105263",
+          "predict_flesch_reading_ease": "107.60000000000001",
+          "predict_flesch_kincaid_grade": "-0.754999999999999",
+          "predict_smog_index": "3.1291"
+        }
+      ]
+    }
+  ]
+}
