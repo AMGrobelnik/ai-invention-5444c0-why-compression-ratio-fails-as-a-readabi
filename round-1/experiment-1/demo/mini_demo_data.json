@@ -1,0 +1,86 @@
+{
+  "dataset": "readability_demo",
+  "description": "Curated demo dataset for compression ratio readability experiment",
+  "samples": [
+    {
+      "excerpt": "The cat sat on the mat. The dog ran in the park. Kids play with toys.",
+      "target": -2.0
+    },
+    {
+      "excerpt": "I like to read books. My friend likes to draw pictures. We have fun at school.",
+      "target": -1.8
+    },
+    {
+      "excerpt": "The sun is hot. The sky is blue. Birds fly high. Flowers grow in the garden.",
+      "target": -1.5
+    },
+    {
+      "excerpt": "She went to the store to buy some food. The store had apples, bread, and milk.",
+      "target": -1.2
+    },
+    {
+      "excerpt": "Water is important for life. People need to drink water every day to stay healthy.",
+      "target": -1.0
+    },
+    {
+      "excerpt": "The students studied for their exam. They read books and took notes in class.",
+      "target": -0.5
+    },
+    {
+      "excerpt": "Reading books helps people learn new things. Many children enjoy stories about animals.",
+      "target": -0.3
+    },
+    {
+      "excerpt": "The weather forecast predicts rain for tomorrow. People should bring umbrellas when they go outside.",
+      "target": 0.0
+    },
+    {
+      "excerpt": "Technology has changed how people communicate. Smartphones allow instant messaging and video calls.",
+      "target": 0.3
+    },
+    {
+      "excerpt": "Exercise is beneficial for physical and mental health. Regular activity can improve mood and reduce stress.",
+      "target": 0.5
+    },
+    {
+      "excerpt": "The industrial revolution transformed manufacturing processes. New machinery enabled mass production of goods.",
+      "target": 0.8
+    },
+    {
+      "excerpt": "Democratic institutions require active participation from citizens. Voting is a fundamental right and responsibility.",
+      "target": 1.0
+    },
+    {
+      "excerpt": "Climate change poses significant challenges for global ecosystems. Rising temperatures affect weather patterns and biodiversity.",
+      "target": 1.2
+    },
+    {
+      "excerpt": "The utilization of methodologies facilitates optimal paradigms. Implementation strategies require comprehensive evaluation.",
+      "target": 1.5
+    },
+    {
+      "excerpt": "Constitutional considerations notwithstanding, the ramifications remain salient for jurisdictional precedents.",
+      "target": 1.8
+    },
+    {
+      "excerpt": "Anthropogenic perturbations to the stratospheric ozone layer necessitate immediate mitigation strategies.",
+      "target": 2.0
+    },
+    {
+      "excerpt": "The discretization of continuous phenomena engenders considerable epistemological quandaries regarding measurement validity.",
+      "target": 2.2
+    },
+    {
+      "excerpt": "Postmodern hermeneutical frameworks problematize ontological foundations through deconstructive methodologies.",
+      "target": 2.5
+    },
+    {
+      "excerpt": "Neuroplasticity demonstrates that synaptic connectivity undergoes continuous remodeling in response to environmental stimuli.",
+      "target": 2.0
+    },
+    {
+      "excerpt": "Quantum entanglement challenges classical intuitions about locality and information transfer in physical systems.",
+      "target": 2.3
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "datasets": [
+    {
+      "dataset": "commonlit_test",
+      "examples": [
+        {
+          "input": "The Internet Protocol (IP) is the principal communications protocol in the Internet protocol suite for relaying datagrams across network boundaries.",
+          "output": "-2.273766532",
+          "metadata_source": "commonlit",
+          "metadata_readability_score": -2.273766532,
+          "metadata_author": "wikipedia",
+          "metadata_row_index": 0
+        },
+        {
+          "input": "Think about what your brain does when you remember. As an experiment, try to remember what you had for lunch yesterday.",
+          "output": "-0.037306004",
+          "metadata_source": "commonlit",
+          "metadata_readability_score": -0.037306004,
+          "metadata_author": "William Jagust",
+          "metadata_row_index": 1
+        }
+      ]
+    },
+    {
+      "dataset": "onestop_english",
+      "examples": [
+        {
+          "input": "When you see the word Amazon, what's the first thing you think of \u2013 the world's biggest forest, the longest river or the largest internet shop?",
+          "output": "0",
+          "metadata_source": "onestop_english",
+          "metadata_reading_level": 0,
+          "metadata_row_index": 0
+        },
+        {
+          "input": "To tourists, Amsterdam still seems very liberal. Recently the city's Mayor told them that the coffee shops that sell marijuana would stay open.",
+          "output": "0",
+          "metadata_source": "onestop_english",
+          "metadata_reading_level": 0,
+          "metadata_row_index": 1
+        }
+      ]
+    },
+    {
+      "dataset": "agentlans_readability",
+      "examples": [
+        {
+          "input": "We investigated the distribution of resolved asymptotic giant branch (AGB) stars over a much larger area than covered by previous near-infrared studies.",
+          "output": "8.619285714285715",
+          "metadata_source": "agentlans_readability",
+          "metadata_grade": 8.619285714285715,
+          "metadata_original_source": "arxiv",
+          "metadata_row_index": 0
+        },
+        {
+          "input": "Colestin is an unincorporated community in Jackson County, Oregon, United States. It is 2.5 miles west of Siskiyou Pass.",
+          "output": "10.873333333333331",
+          "metadata_source": "agentlans_readability",
+          "metadata_grade": 10.873333333333331,
+          "metadata_original_source": "fineweb-edu",
+          "metadata_row_index": 1
+        }
+      ]
+    },
+    {
+      "dataset": "wikilarge",
+      "examples": [
+        {
+          "input": "upper sorbian is a minority language spoken by sorbs in germany in the historical province of upper lusatia.",
+          "output": "1",
+          "metadata_source": "wikilarge",
+          "metadata_simple_version": "there are around speakers of upper sorbian living in saxony.",
+          "metadata_complexity": "complex",
+          "metadata_row_index": 0
+        },
+        {
+          "input": "a shoe is an item of footwear evolved at first to protect the human foot and later additionally as an item of decoration.",
+          "output": "1",
+          "metadata_source": "wikilarge",
+          "metadata_simple_version": "a shoe is also an item of clothing.",
+          "metadata_complexity": "complex",
+          "metadata_row_index": 2
+        }
+      ]
+    }
+  ]
+}

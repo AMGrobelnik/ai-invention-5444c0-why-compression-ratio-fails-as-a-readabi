@@ -1,0 +1,80 @@
+{
+  "datasets": [
+    {
+      "dataset": "agentlans_readability",
+      "examples": [
+        {
+          "input": "The cat sat on the mat. It was a sunny day and the cat was happy to be outside. Birds were singing in the trees nearby.",
+          "output": "3.5",
+          "metadata_source": "agentlans_readability",
+          "metadata_grade": 3.5,
+          "metadata_original_source": "tinystories",
+          "metadata_row_index": 0
+        },
+        {
+          "input": "Photosynthesis is the process by which green plants and some other organisms use sunlight to synthesize foods from carbon dioxide and water. This chemical process generally involves the green pigment chlorophyll and generates oxygen as a byproduct.",
+          "output": "8.2",
+          "metadata_source": "agentlans_readability",
+          "metadata_grade": 8.2,
+          "metadata_original_source": "fineweb-edu",
+          "metadata_row_index": 1
+        },
+        {
+          "input": "The thermodynamic properties of superfluid helium-4 exhibit quantum mechanical phenomena on a macroscopic scale. Below the lambda point at 2.17 K, the heat capacity diverges logarithmically and the fluid displays zero viscosity according to Landau's two-fluid model.",
+          "output": "14.7",
+          "metadata_source": "agentlans_readability",
+          "metadata_grade": 14.7,
+          "metadata_original_source": "arxiv",
+          "metadata_row_index": 2
+        }
+      ]
+    },
+    {
+      "dataset": "commonlit_test",
+      "examples": [
+        {
+          "input": "The sun is very hot. It gives us light during the day. Plants need sunlight to grow. Children like to play outside when it is sunny.",
+          "output": "2.1",
+          "metadata_source": "commonlit",
+          "metadata_readability_score": 2.1,
+          "metadata_author": "educational",
+          "metadata_row_index": 0
+        },
+        {
+          "input": "Climate change refers to long-term shifts in temperatures and weather patterns. These shifts may be natural, but since the 1800s, human activities have been the main driver of climate change, primarily due to the burning of fossil fuels.",
+          "output": "-0.5",
+          "metadata_source": "commonlit",
+          "metadata_readability_score": -0.5,
+          "metadata_author": "science_writer",
+          "metadata_row_index": 1
+        }
+      ]
+    },
+    {
+      "dataset": "onestop_english",
+      "examples": [
+        {
+          "input": "What is your favorite color? Do you like blue, red, or green? Many people have a color they like best. What about you?",
+          "output": "0",
+          "metadata_source": "onestop_english",
+          "metadata_reading_level": 0,
+          "metadata_row_index": 0
+        },
+        {
+          "input": "The Internet has changed how we communicate. People can send emails and messages instantly. Social media helps friends stay connected. Video calls allow face-to-face conversations from anywhere in the world.",
+          "output": "1",
+          "metadata_source": "onestop_english",
+          "metadata_reading_level": 1,
+          "metadata_row_index": 1
+        },
+        {
+          "input": "Artificial intelligence represents a paradigm shift in computational linguistics. Natural language processing algorithms leverage transformer architectures to achieve remarkable performance in semantic understanding tasks.",
+          "output": "2",
+          "metadata_source": "onestop_english",
+          "metadata_reading_level": 2,
+          "metadata_row_index": 2
+        }
+      ]
+    }
+  ]
+}
