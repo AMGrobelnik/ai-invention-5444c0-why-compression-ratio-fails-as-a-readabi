@@ -1,0 +1,14 @@
+{
+  "title": "Why Compression Ratio Fails as a Readability Metric",
+  "summary": "This paper presents a systematic evaluation of compression ratio as a continuous readability score on four standard benchmark datasets (14,629 examples). The study finds that compression ratios show negligible correlation with human readability judgments (CommonLit gzip: r=-0.068, p=0.14, not significant), while traditional readability formulas achieve strong correlations (SMOG: r=-0.586, p<0.001). The paper analyzes why the compression-readability hypothesis fails: standard compression algorithms capture character-level redundancy that does not align with linguistic factors determining readability. Three figures are included: (1) dataset overview, (2) correlation results scatter plots, and (3) conceptual diagram explaining the mismatch. The paper was compiled to a 12-page PDF using LaTeX with BibTeX references. All 19 references were included in references.bib. The paper is ready for submission with all required sections: abstract, introduction, related work, methods, results, discussion, conclusion, and references.",
+  "out_expected_files": {
+    "paper_tex_path": "paper.tex",
+    "paper_pdf_path": "paper.pdf",
+    "references_bib_path": "references.bib",
+    "figure_paths": [
+      "figures/fig1_v0.jpg",
+      "figures/fig2_v0.jpg",
+      "figures/fig3_v0.jpg"
+    ]
+  }
+}

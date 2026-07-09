@@ -1,0 +1,23 @@
+{
+  "references": [
+    {"doi": "10.1037/h0057532", "author": "Flesch", "year": 1948},
+    {"title": "SMOG grading: A new readability formula", "author": "McLaughlin", "year": 1969},
+    {"title": "Automated readability index", "author": "Senter", "year": 1967},
+    {"doi": "10.1037/h0076546", "author": "Coleman", "year": 1975},
+    {"title": "A formula for predicting readability", "author": "Dale", "year": 1948},
+    {"title": "On tables of random numbers", "author": "Kolmogorov", "year": 1963},
+    {"arxiv": "2212.09410", "author": "Jiang", "year": 2022},
+    {"title": "Compressibility as proxy for readability", "author": "Lönnqvist", "year": 2023},
+    {"doi": "10.1109/TIT.2005.844059", "author": "Cilibrasi", "year": 2005},
+    {"title": "CommonLit Readability Prize competition", "author": "CommonLit", "year": 2021},
+    {"title": "CommonLit Ease of Readability CLEAR Corpus", "author": "Crossley", "year": 2021},
+    {"title": "CommonLit Readability Prize 20th place solution", "author": "mv-lab", "year": 2021},
+    {"arxiv": "2508.19221", "author": "Cachola", "year": 2025},
+    {"arxiv": "2502.11150", "author": "Gruteke", "year": 2025},
+    {"title": "textstat PyPI package", "author": "textstat", "year": 2023},
+    {"title": "textstat GitHub source code", "author": "textstat", "year": 2023},
+    {"title": "OneStopEnglish corpus: A new corpus for automatic readability assessment", "author": "Vajjala", "year": 2018},
+    {"title": "Promoting pre-trained LM with linguistic features on automatic readability assessment", "author": "Hou", "year": 2022},
+    {"title": "A unified neural network model for readability assessment", "author": "Li", "year": 2022}
+  ]
+}

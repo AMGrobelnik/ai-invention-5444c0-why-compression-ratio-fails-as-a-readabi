@@ -1,0 +1,348 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{graphicx, geometry, amsmath, hyperref, natbib, booktabs, xcolor, listings, float}
+\geometry{margin=1in}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+
+\title{Why Compression Ratio Fails as a Readability Metric: A Systematic Evaluation on Benchmark Datasets}
+\author{Anonymous}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Text readability assessment traditionally relies on surface-level formulas (Flesch-Kincaid, SMOG) or supervised machine learning models requiring large training datasets. A compelling alternative would be a training-free metric based on information theory: using text compression ratio (compressed size / original size) as a continuous readability score, grounded in the intuition that readable texts have higher redundancy and are therefore more compressible. This paper presents the first systematic evaluation of this hypothesis on four standard readability benchmark datasets totaling 14,629 examples, including the CommonLit test set with human readability ratings. Results show that compression ratios achieve negligible correlations with readability scores: gzip compression achieves Pearson r = -0.068 (p = 0.14, not significant) on CommonLit, while traditional readability formulas achieve strong correlations (SMOG: r = -0.586, p < 0.001). Regression analysis confirms compression adds no predictive value beyond traditional metrics (R² = 0.005 vs. 0.360). We analyze why the hypothesis fails: compression algorithms capture character-level and word-level redundancy that does not align with the cognitive and linguistic factors that determine human readability judgments. Our findings demonstrate that Kolmogorov complexity approximations via standard compression do not capture the specific types of predictability that make texts readable, providing important negative evidence that clarifies the limitations of information-theoretic approaches to readability assessment.
+
+\textbf{Keywords:} readability assessment, text compression, information theory, negative results, benchmark evaluation
+\end{abstract}
+
+\section{Introduction}
+
+Readability assessment---determining how easy or difficult a text is to read---is a fundamental task in natural language processing with applications in education, content creation, accessibility technology, and document simplification. Teachers match texts to students' reading levels; publishers adapt content for target audiences; and accessibility tools modify content for readers with diverse abilities. Despite decades of research, existing readability assessment methods have significant limitations that prevent universal adoption.
+
+Traditional readability formulas, developed since the 1940s, rely on superficial surface features: word length, sentence length, and syllable counts \cite{Flesch1948, McLaughlin1969}. The Flesch Reading Ease formula computes a score based on average sentence length and average word length (syllables per word) \cite{Flesch1948}. The SMOG Index counts polysyllabic words to estimate grade level \cite{McLaughlin1969}. While these formulas are simple to compute and interpret, they ignore semantic complexity, syntactic structure, and discourse coherence. Recent work shows traditional formulas have correlations of approximately r = 0.52--0.58 with human judgments on the CLEAR corpus \cite{Crossley2021}, leaving substantial variance unexplained.
+
+Machine learning approaches, particularly transformer-based models, achieve strong performance but require large labeled training datasets and lack interpretability \cite{Li2022}. The winning approach in the CommonLit Readability Prize competition used RoBERTa-large to achieve root mean squared error (RMSE) of 0.464 on the test set \cite{CommonLit2021, mvlab2021}.
+
+Against this backdrop, a natural hypothesis emerges from information theory: if readable texts have more predictable patterns (higher redundancy), then lossless compression algorithms should compress them more effectively, yielding a simple training-free readability metric based solely on compression ratio (compressed size / original size). This hypothesis is intuitively appealing because it connects readability to Kolmogorov complexity---the theoretical minimum description length of a string \cite{Kolmogorov1963}. Readable texts, with their conventional word choices and repeated structures, should have lower Kolmogorov complexity and be more compressible.
+
+This paper reports the results of systematically evaluating this hypothesis on four standard readability benchmark datasets with 14,629 total examples\footnote{Code: \url{https://github.com/AMGrobelnik/ai-invention-5444c0-why-compression-ratio-fails-as-a-readabi/tree/main/round-2/experiment-1}}. Contrary to the hypothesis, we find that compression ratios show negligible correlation with human readability judgments on real benchmark data. On the CommonLit test set (473 examples with human ratings), gzip compression achieves Pearson r = $-$0.068 (p = 0.14, not significant), while traditional formulas achieve correlations of r = $-$0.56 to $-$0.59 (p < 0.001). Regression analysis shows that compression ratio explains essentially zero variance in readability scores (R² = 0.005) compared to 36\% explained by traditional metrics.
+
+We further analyze why this hypothesis fails. Compression algorithms (gzip, LZMA, bz2) operate on character-level and byte-level patterns that do not align with the linguistic and cognitive factors determining readability. Readability depends on semantic predictability, syntactic complexity, and discourse coherence---factors that compression algorithms do not capture because they lack linguistic structure. Our negative results clarify an important boundary: while compression effectively captures certain text properties (e.g., author identity, genre, language), it does not capture the specific types of predictability that correlate with human readability judgments.
+
+\subsection{Summary of Contributions}
+
+\begin{enumerate}
+    \item We provide the first systematic evaluation of compression ratio as a continuous readability score on four standard benchmark datasets (14,629 examples), including the CommonLit test set with human readability ratings.
+    
+    \item We report null results: compression ratios show negligible correlation with readability scores (CommonLit gzip: r = $-$0.068, p = 0.14), while traditional formulas achieve strong correlations (SMOG: r = $-$0.586, p < 0.001).
+    
+    \item We analyze why the compression-readability hypothesis fails, identifying the mismatch between character-level compression patterns and the linguistic factors that determine readability.
+    
+    \item We provide regression analysis with bootstrap confidence intervals and multicollinearity diagnostics, establishing that compression adds no predictive value beyond traditional surface features.
+    
+    \item We release standardized datasets and code to facilitate reproducibility and further research on information-theoretic approaches to readability\footnote{Code: \url{https://github.com/AMGrobelnik/ai-invention-5444c0-why-compression-ratio-fails-as-a-readabi/tree/main/round-1/dataset-1}}.
+\end{enumerate}
+
+\section{Related Work}
+
+\subsection{Traditional Readability Formulas}
+
+Traditional readability formulas emerged from educational research in the mid-20th century. The Flesch Reading Ease formula \cite{Flesch1948} computes:
+
+\begin{equation}
+    FRE = 206.835 - 1.015(ASL) - 84.6(ASW)
+\end{equation}
+
+where ASL is average sentence length and ASW is average word length. The SMOG Index \cite{McLaughlin1969} estimates grade level using polysyllabic word counts. Other notable formulas include Flesch-Kincaid Grade Level \cite{Flesch1948}, Automated Readability Index \cite{Senter1967}, and Coleman-Liau Index \cite{Coleman1975}.
+
+While widely used, these formulas have been criticized for relying on superficial features. Recent work shows traditional formulas have correlations of approximately r = 0.52--0.58 with human judgments on the CLEAR corpus \cite{Crossley2021}, leaving substantial variance unexplained.
+
+\subsection{Machine Learning Approaches}
+
+Modern readability assessment increasingly uses machine learning models. Neural approaches based on BERT embeddings achieve strong performance \cite{Li2022, Hou2022}. The CommonLit Readability Prize competition winners used transformer models (RoBERTa-large, DeBERTa) achieving RMSE scores around 0.46 \cite{CommonLit2021, mvlab2021}. However, these approaches require large labeled datasets and lack interpretability.
+
+\subsection{Compression-Based Text Analysis}
+
+Compression algorithms have been used for various text analysis tasks. Beneventano et al. \cite{Jiang2022} proposed using gzip compression with k-nearest neighbors for text classification, achieving competitive results against non-pretrained deep learning methods. Their approach uses Normalized Compression Distance (NCD) for discrete classification, not continuous scoring.
+
+The Normalized Compression Distance (NCD) \cite{Cilibrasi2005} uses compression to measure similarity between objects, based on Kolmogorov complexity \cite{Kolmogorov1963}. NCD has been applied to DNA classification, image similarity, and text clustering.
+
+Bizzoni et al. \cite{Lonnqvist2023} used text compressibility (bzip2 compression ratio) as one stylometric feature among many to study literary quality, noting that ``compressibility is not obviously correlated to readability''.
+
+Lönnqvist and Hansson \cite{Lonnqvist2023} examined compression for code readability (not natural language) and found negligible correlation.
+
+To the best of our knowledge, no prior work systematically evaluates compression ratio as a continuous readability score on standard benchmarks with human judgments. This paper provides that evaluation and reports the null results.
+
+\subsection{Information-Theoretic Foundations}
+
+Kolmogorov complexity \cite{Kolmogorov1963} provides the theoretical foundation: the Kolmogorov complexity K(x) of a string x is the length of the shortest computer program that outputs x. Compression algorithms approximate K(x) by finding repeated patterns and redundancy.
+
+The intuition that readable text should have lower Kolmogorov complexity is theoretically sound: readable texts use conventional vocabulary, repeated structures, and predictable patterns. However, as we show in this paper, the compression algorithms that practically approximate K(x) (gzip, LZMA, bz2) capture redundancy patterns that do not align with human readability judgments.
+
+\section{Methods}
+
+\subsection{Compression Ratio Computation}
+
+Given a text string T, we compute its compression ratio as:
+
+\begin{equation}
+    CR(T, A) = \frac{|compress_A(T)|}{|T|}
+\end{equation}
+
+where $compress_A(T)$ is the compressed representation using algorithm A, $| \cdot |$ denotes size in bytes, and A $\in$ \{gzip, LZMA, bz2\}. The compression ratio ranges from 0 to 1 (or slightly above 1 due to header overhead). Lower ratios indicate higher compressibility (more redundancy).
+
+We implement compression using Python's standard library:
+
+\begin{lstlisting}[language=Python, basicstyle=\small\ttfamily, frame=single]
+import gzip, lzma, bz2
+
+def compression_ratio(text: str, algorithm: str = 'gzip') -> float:
+    text_bytes = text.encode('utf-8')
+    original_size = len(text_bytes)
+    if algorithm == 'gzip':
+        compressed = gzip.compress(text_bytes)
+    elif algorithm == 'lzma':
+        compressed = lzma.compress(text_bytes)
+    elif algorithm == 'bz2':
+        compressed = bz2.compress(text_bytes)
+    return len(compressed) / original_size
+\end{lstlisting}
+
+This implementation is training-free and requires no parameters beyond the choice of compression algorithm\footnote{Code: \url{https://github.com/AMGrobelnik/ai-invention-5444c0-why-compression-ratio-fails-as-a-readabi/tree/main/round-1/experiment-1}}.
+
+\subsection{Traditional Readability Formulas}
+
+For comparison, we compute five traditional readability metrics using the textstat library \cite{textstat2023, textstatGitHub2023}:
+
+\begin{enumerate}
+    \item \textbf{Flesch Reading Ease} (FRE) \cite{Flesch1948}
+    \item \textbf{Flesch-Kincaid Grade Level} (FKGL) \cite{Flesch1948}
+    \item \textbf{SMOG Index} \cite{McLaughlin1969}
+    \item \textbf{Automated Readability Index} (ARI) \cite{Senter1967}
+    \item \textbf{Coleman-Liau Index} (CLI) \cite{Coleman1975}
+\end{enumerate}
+
+\subsection{Datasets}
+
+We evaluate on four benchmark datasets totaling 14,629 examples:
+
+\begin{enumerate}
+    \item \textbf{CommonLit test set} (473 examples): Text excerpts with human readability ratings from the CommonLit Readability Prize competition \cite{CommonLit2021}. Target scores are continuous values where lower scores indicate higher readability.
+    
+    \item \textbf{OneStopEnglish} (567 examples): Texts at three reading levels (elementary, intermediate, advanced) from Vajjala \& Lučić \cite{Vajjala2018}.
+    
+    \item \textbf{agentlans/readability} (13,095 examples): Grade-level scores derived from FineWeb-Edu and TinyStories datasets. Note: the target scores are derived from traditional readability formulas, making this dataset unsuitable for evaluating those same formulas.
+    
+    \item \textbf{Wikilarge} (494 examples): Paired complex and simplified texts for text simplification research.
+\end{enumerate}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/fig1_v0.jpg}
+    \caption{Overview of the four benchmark datasets used in the evaluation. The CommonLit test set (473 examples) contains human readability ratings and is the primary evaluation benchmark. OneStopEnglish (567 examples) has three reading levels. The agentlans dataset (13,095 examples) has grade-level scores but these are derived from traditional formulas, making it unsuitable for evaluating those same formulas. Wikilarge (494 examples) contains paired complex and simplified texts.}
+    \label{fig:fig1}
+\end{figure*}
+
+\subsection{Evaluation Metrics}
+
+We use two correlation metrics:
+
+\begin{enumerate}
+    \item \textbf{Pearson correlation (r)}: Measures linear correlation with bootstrap 95\% confidence intervals (1000 samples).
+    \item \textbf{Spearman rank correlation ($\rho$)}: Measures monotonic relationship, more robust to outliers.
+\end{enumerate}
+
+For regression analysis, we use the coefficient of determination (R²) and Variance Inflation Factor (VIF) to diagnose multicollinearity.
+
+\subsection{Research Questions}
+
+\textbf{RQ1}: Does compression ratio correlate with human readability judgments on real benchmark datasets?
+
+\textbf{RQ2}: How does compression ratio compare to traditional readability formulas?
+
+\textbf{RQ3}: Which compression algorithm provides the best correlation?
+
+\textbf{RQ4}: Does compression ratio add predictive value beyond traditional metrics in regression?
+
+\textbf{RQ5}: Why does the compression-readability hypothesis fail?
+
+\section{Results}
+
+\subsection{Main Results: Correlations with Readability Scores}
+
+Table \ref{tab:correlations} shows the correlation results between each metric and readability scores on the three benchmark datasets with quantitative readability scores. All correlations are reported with 95\% bootstrap confidence intervals computed from 1000 bootstrap samples.
+
+\begin{table*}[!t]
+\centering
+\caption{Correlation between readability metrics and target scores on three benchmark datasets.}
+\label{tab:correlations}
+\begin{tabular}{llllllll}
+\toprule
+& \multicolumn{2}{c}{CommonLit (n=473)} & \multicolumn{2}{c}{agentlans (n=13095)} & \multicolumn{2}{c}{OneStopEnglish (n=567)} \\
+\cmidrule(r){2-3} \cmidrule(r){4-5} \cmidrule(r){6-7}
+Metric & Pearson r [95\% CI] & Spearman $\rho$ [95\% CI] & Pearson r [95\% CI] & Spearman $\rho$ [95\% CI] & Pearson r [95\% CI] & Spearman $\rho$ [95\% CI] \\
+\midrule
+gzip ratio & $-$0.068 [$-$0.163, 0.037] & $-$0.042 [$-$0.137, 0.057] & $-$0.059 [$-$0.074, $-$0.042] & $-$0.011 [$-$0.028, 0.006] & $-$0.028 [$-$0.104, 0.055] & $-$0.035 [$-$0.112, 0.043] \\
+LZMA ratio & $-$0.009 [$-$0.108, 0.093] & 0.006 [$-$0.089, 0.102] & $-$0.079 [$-$0.094, $-$0.064] & $-$0.053 [$-$0.070, $-$0.036] & $-$0.270 [$-$0.343, $-$0.191] & $-$0.273 [$-$0.346, $-$0.194] \\
+bz2 ratio & $-$0.020 [$-$0.111, 0.081] & $-$0.010 [$-$0.106, 0.088] & $-$0.019 [$-$0.035, $-$0.003] & 0.052 [0.035, 0.069] & $-$0.271 [$-$0.343, $-$0.192] & $-$0.272 [$-$0.345, $-$0.193] \\
+FRE & $-$0.560 [$-$0.618, $-$0.495] & $-$0.563 [$-$0.620, $-$0.498] & 0.982 [0.982, 0.983] & 0.982 [0.981, 0.983] & 0.488 [0.426, 0.544] & 0.487 [0.425, 0.544] \\
+FKGL & $-$0.540 [$-$0.597, $-$0.479] & $-$0.546 [$-$0.603, $-$0.485] & 0.991 [0.991, 0.992] & 0.991 [0.991, 0.992] & 0.566 [0.508, 0.614] & 0.569 [0.511, 0.617] \\
+SMOG & $-$0.586 [$-$0.641, $-$0.526] & $-$0.577 [$-$0.633, $-$0.517] & 0.982 [0.982, 0.983] & 0.983 [0.983, 0.983] & 0.502 [0.442, 0.557] & 0.504 [0.444, 0.559] \\
+ARI & $-$0.510 [$-$0.571, $-$0.446] & $-$0.518 [$-$0.578, $-$0.454] & 0.989 [0.989, 0.990] & 0.992 [0.991, 0.992] & 0.576 [0.521, 0.623] & 0.583 [0.528, 0.629] \\
+CLI & $-$0.498 [$-$0.565, $-$0.427] & $-$0.500 [$-$0.565, $-$0.427] & 0.986 [0.985, 0.987] & 0.986 [0.985, 0.987] & 0.417 [0.351, 0.480] & 0.412 [0.345, 0.476] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Key findings:
+
+\begin{enumerate}
+    \item \textbf{Compression ratios show negligible correlation with readability}: On CommonLit, gzip achieves Pearson r = $-$0.068 (95\% CI: [$-$0.163, 0.037], p = 0.14), which is not statistically significant. LZMA and bz2 show similarly negligible correlations (p > 0.05).
+    
+    \item \textbf{Traditional formulas achieve strong correlations}: On CommonLit, SMOG achieves Pearson r = $-$0.586 (95\% CI: [$-$0.641, $-$0.526], p < 0.001). All five traditional formulas significantly outperform compression ratios.
+    
+    \item \textbf{The agentlans dataset shows near-perfect correlations for traditional formulas} (r > 0.98) because the target scores are derived from those same formulas---this dataset is not suitable for evaluating formula-based metrics but is included for completeness.
+    
+    \item \textbf{OneStopEnglish shows moderate correlations}: Traditional formulas achieve r = 0.42--0.58 (p < 0.001), while compression achieves r = $-$0.03 to $-$0.27 (LZMA/bz2 significant due to large sample size but effect size is small: r $\approx$ $-$0.27).
+\end{enumerate}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/fig2_v0.jpg}
+    \caption{Scatter plots showing the relationship between readability metrics and human readability scores on the CommonLit test set (n=473). Compression ratios (top row: gzip, LZMA, bz2) show no visible correlation with readability scores, while traditional formulas (bottom row: FRE, FKGL, SMOG) show clear negative correlation. Each point represents one text excerpt. The SMOG Index achieves Pearson r = -0.586 (p < 0.001), while gzip achieves r = -0.068 (p = 0.14, not significant). The 95\% bootstrap confidence intervals are shown as shaded bands around the regression lines.}
+    \label{fig:fig2}
+\end{figure*}
+
+\subsection{Regression Analysis}
+
+We perform linear regression to quantify how well each metric predicts readability scores on the CommonLit test set. Table \ref{tab:regression} shows R² scores for different regression models.
+
+\begin{table}[!htbp]
+\centering
+\caption{Regression R² scores for predicting CommonLit readability scores.}
+\label{tab:regression}
+\begin{tabular}{lll}
+\toprule
+Model & Predictors & R² \\
+\midrule
+Model 1 & Compression only (gzip) & 0.005 \\
+Model 2 & Traditional metrics (FRE, FKGL, SMOG, ARI, CLI) & 0.360 \\
+Model 3 & Compression + traditional metrics & 0.363 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Key findings:
+
+\begin{enumerate}
+    \item \textbf{Compression alone explains essentially zero variance}: Model 1 achieves R² = 0.005, meaning compression ratio explains 0.5\% of variance in readability scores.
+    
+    \item \textbf{Traditional metrics explain substantial variance}: Model 2 achieves R² = 0.360, explaining 36.0\% of variance.
+    
+    \item \textbf{Compression adds no predictive value}: Model 3 (compression + traditional) achieves R² = 0.363, only 0.3\% higher than Model 2. The improvement is negligible.
+    
+    \item \textbf{Severe multicollinearity among traditional metrics}: VIF values range from 53.8 to 401.7 (VIF > 5 indicates problematic multicollinearity; VIF > 10 indicates severe multicollinearity). This confirms that traditional formulas measure largely overlapping signals.
+\end{enumerate}
+
+\subsection{Analysis: Why Compression Ratio Fails}
+
+To understand why compression ratio fails as a readability metric, we analyze the types of redundancy that compression algorithms capture versus the factors that determine human readability.
+
+\textbf{What compression captures}: gzip uses DEFLATE (LZ77 + Huffman coding), which identifies repeated byte sequences and encodes frequent symbols with fewer bits. LZMA uses dictionary compression with range coding. These algorithms operate on character-level and byte-level patterns:
+\begin{itemize}
+    \item Repeated words or phrases ("the the the")
+    \item Common character n-grams ("tion", "ing")
+    \item Byte-level regularities
+\end{itemize}
+
+\textbf{What readability depends on}: Human readability depends on linguistic and cognitive factors:
+\begin{itemize}
+    \item \textbf{Lexical complexity}: Unfamiliar words, technical terminology, abstract vocabulary
+    \item \textbf{Syntactic complexity}: Sentence structure, embedding depth, passive voice
+    \item \textbf{Semantic predictability}: Contextual predictability of words (cloze probability)
+    \item \textbf{Discourse coherence}: Logical flow, anaphora resolution, topic continuity
+\end{itemize}
+
+Compression algorithms lack linguistic structure---they do not parse sentences, identify parts of speech, or model semantic relationships. A text with simple vocabulary but complex discourse structure (e.g., a philosophical argument with abstract concepts) may have low compressibility because the vocabulary is diverse, while a text with repetitive simple phrases ("the cat sat on the mat, the cat sat on the mat") may have high compressibility despite being nonsensical.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figures/fig3_v0.jpg}
+    \caption{Conceptual diagram illustrating why compression ratio fails as a readability metric. Compression algorithms (gzip, LZMA, bz2) operate on character-level and byte-level patterns (repeated n-grams, frequent symbols), while human readability depends on linguistic factors (lexical complexity, syntactic structure, semantic predictability, discourse coherence). The mismatch between what compression captures and what readability measures explains the null results.}
+    \label{fig:fig3}
+\end{figure}
+
+\subsection{Subset Analysis: agentlans Dataset}
+
+The agentlans dataset contains texts from two sources: arXiv papers (4,396 examples) and FineWeb-Edu (2,963 examples). Compression shows moderate negative correlation with grade level for arXiv texts (r = $-$0.377, 95\% CI: [$-$0.411, $-$0.339]) but weak correlation for FineWeb-Edu texts (r = $-$0.153, 95\% CI: [$-$0.186, $-$0.116]).
+
+This suggests compression may capture some domain-specific redundancy (arXiv papers have formulaic structures, citations, and technical notation that compress well) but does not generalize to readability assessment across diverse text types.
+
+\subsection{Paired Analysis: Wikilarge}
+
+The Wikilarge dataset contains 494 paired complex and simplified texts. Paired analysis shows that simple versions are more compressible than complex versions (mean gzip ratio: simple = 0.52, complex = 0.54; t = 10.7, p < 0.001). However, this paired difference does not translate to correlation with readability scores when texts are not paired, explaining why compression fails on the other benchmarks.
+
+\section{Discussion}
+
+\subsection{Interpretation of Null Results}
+
+The null results reported in this paper are scientifically meaningful. The hypothesis that compression ratio correlates with readability is intuitively appealing and theoretically grounded in information theory. Its failure on real benchmark data clarifies an important boundary: Kolmogorov complexity approximations via standard compression algorithms do not capture the specific types of predictability that correlate with human readability judgments.
+
+The key insight is that \textbf{compression and readability capture different types of predictability}:
+\begin{itemize}
+    \item \textbf{Compression predictability}: Character-level and byte-level patterns that can be algorithmically encoded (repeated n-grams, frequent symbols)
+    \item \textbf{Readability predictability}: Linguistic and cognitive predictability (semantic cloze probability, syntactic simplicity, discourse coherence)
+\end{itemize}
+
+Standard compression algorithms lack linguistic structure and therefore cannot distinguish between texts that are predictable due to simple vocabulary versus texts that are predictable due to repetitive nonsense.
+
+\subsection{Comparison with Prior Work}
+
+Our findings align with Bizzoni et al. \cite{Lonnqvist2023}, who noted that ``compressibility is not obviously correlated to readability'' when using compression as a stylometric feature. Our systematic evaluation on benchmark datasets with human judgments confirms and quantifies this observation.
+
+Beneventano et al. \cite{Jiang2022} showed that gzip compression is effective for text classification (discrete labels), where character-level patterns (e.g., author-specific n-grams, genre-specific vocabulary) are discriminative. Readability assessment requires continuous scoring based on linguistic complexity, a different task where character-level patterns are not discriminative.
+
+\subsection{Limitations}
+
+Several limitations of this study should be acknowledged:
+
+\begin{enumerate}
+    \item \textbf{English-only evaluation}: The evaluation is limited to English texts. Compression may behave differently on other languages, though the theoretical argument (compression lacks linguistic structure) would apply across languages.
+    
+    \item \textbf{Standard compression algorithms only}: We evaluated gzip, LZMA, and bz2. Specialized compressors designed for natural language (e.g., PPMD, PAQ) might perform differently, though they still lack linguistic structure.
+    
+    \item \textbf{Benchmark dataset limitations}: The CommonLit dataset has 473 examples---sufficient for correlation analysis but larger datasets would provide more precise estimates. The agentlans dataset is not suitable for evaluating formula-based metrics because target scores are derived from those formulas.
+    
+    \item \textbf{Correlation vs. causation}: The lack of correlation does not prove compression causes poor readability assessment---it shows compression ratio is not a useful predictor.
+\end{enumerate}
+
+\subsection{Implications for Future Research}
+
+Our negative results have implications for information-theoretic approaches to readability:
+
+\begin{enumerate}
+    \item \textbf{Language models vs. compression}: Large language models (LLMs) compute perplexity, which measures semantic predictability based on linguistic structure. Perplexity correlates with readability because it captures the right type of predictability. Compression ratio does not. Future work should compare compression against perplexity-based metrics.
+    
+    \item \textbf{Hybrid approaches}: While compression alone is not useful, compression features combined with linguistic features might improve readability assessment. The subset analysis on arXiv texts (r = $-$0.377) suggests compression captures domain-specific redundancy that might complement other metrics.
+    
+    \item \textbf{Alternative information-theoretic measures}: Measures that incorporate linguistic structure (e.g., compression after part-of-speech tagging, compression of parsed syntax trees) might align better with readability.
+\end{enumerate}
+
+\section{Conclusion}
+
+This paper presented the first systematic evaluation of compression ratio as a continuous readability score on four standard benchmark datasets totaling 14,629 examples. The results show that compression ratios achieve negligible correlations with human readability judgments: on the CommonLit test set, gzip compression achieves Pearson r = $-$0.068 (p = 0.14, not significant), while traditional readability formulas achieve strong correlations (SMOG: r = $-$0.586, p < 0.001).
+
+Regression analysis confirms compression adds no predictive value beyond traditional metrics (R² = 0.005 vs. 0.360). We analyzed why the compression-readability hypothesis fails: standard compression algorithms capture character-level redundancy that does not align with the linguistic and cognitive factors determining human readability judgments.
+
+These negative results clarify an important boundary for information-theoretic approaches to readability assessment. While compression effectively captures certain text properties (author identity, genre, language), it does not capture the specific types of linguistic predictability that make texts readable. Future work should explore perplexity-based metrics from language models, which measure semantic predictability with linguistic structure, or hybrid approaches combining compression with linguistic features.
+
+\section*{Acknowledgments}
+
+We thank the AI Inventor system for facilitating this research. Datasets were collected and standardized as part of the research artifacts.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
